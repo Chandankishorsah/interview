@@ -1,0 +1,26 @@
+// .dynamic {
+//   position: relative;
+//   display: inline-block;
+// }
+
+// .dynamic p {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   margin: 0;
+//   color: white;     
+//   font-size: 20px;     
+//   font-weight: bold;   
+//   text-align: center;
+// }
+
+.dynamic {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dynamic p {
+  position: absolute;
+}

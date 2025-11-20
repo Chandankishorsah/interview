@@ -1,0 +1,88 @@
+<div class="container">
+  <h2>Parent Component</h2>
+
+    <p>Count: {{ count() }}</p>
+    <p>Double Count (computed): {{ doubleCount() }}</p>
+
+    <button (click)="increment()">Update (+1)</button>
+    <button (click)="reset()">Set (0)</button>
+
+    <h3>User List (mutate)</h3>
+    <button (click)="addUser()">Add User</button>
+
+    <ul>
+      <li *ngFor="let u of users()">{{ u }}</li>
+    </ul>
+
+    <hr>
+
+    <h3>Passing signals to child</h3>
+    <button (click)="toggleMode()">Toggle Dark/Light Mode</button>
+
+    <app-child 
+      [mode]="mode"
+      [countFromParent]="count"
+      [users]="users"
+      (childStatusChange)="onChildStatus($event)">
+    </app-child>
+
+    <p>Child Status: {{ childStatus() }}</p>
+</div>
+
+<div>
+  <button class="btn btn-success" (click)="RefreshData()"> Refresh</button>
+</div>
+<div *ngFor="let p of paragraphs; let i = index"
+     [ngStyle]="{'background-color': (i % 2 === 0) ? 'yellow' : 'red'}"
+     [innerHTML]="safe(p)">
+</div>
+
+<div class="dynamic">
+<img src="home.jpeg" alt="" style=" width: 100;">
+<p>This Para need in the center of the above image without touching this html</p>
+</div>
+<form [formGroup]="dynamicForm" (ngSubmit)="submitForm()" class="container mt-4 ">
+
+  <div *ngFor="let section of apiData" class="card mb-4 shadow-sm">
+
+    <!-- Group Title -->
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0 text-capitalize">{{ section.groupName }}</h5>
+    </div>
+
+    <!-- Inner Group -->
+    <div class="card-body" [formGroup]="dynamicForm.get(section.groupName)">
+
+      <!-- Each Field -->
+      <div *ngFor="let field of section.fields" class="mb-3">
+
+        <label class="form-label text-capitalize">{{ field.name }}</label>
+
+        <!-- Normal Inputs -->
+        <input 
+          *ngIf="field.type !== 'file'"
+          [type]="field.type"
+          [formControlName]="field.name"
+          class="form-control"
+        />
+
+        <!-- File Input -->
+        <input
+          *ngIf="field.type === 'file'"
+          type="file"
+          class="form-control"
+          (change)="onFileChange($event, section.groupName, field.name)"
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Submit Button -->
+  <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+    Submit
+  </button>
+
+</form>
